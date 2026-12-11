@@ -1,0 +1,9 @@
+---
+# tasks file for aide - initialize
+
+- name: initialize | Initialize aide
+  ansible.builtin.command:
+    cmd: "{{ aide_init_command }}"
+    creates: "{{ aide_new_database_path }}"
+  notify:
+    - Copy new aide database
