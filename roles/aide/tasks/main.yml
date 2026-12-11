@@ -1,2 +1,10 @@
 ---
 # tasks file for aide
+
+- name: Include install.yml
+  ansible.builtin.include_tasks:
+    file: install.yml
+
+- name: Include initialize.yml
+  ansible.builtin.include_tasks:
+    file: initialize.yml
