@@ -1,0 +1,7 @@
+---
+# tasks file for aide - install
+
+- name: install | Install aide
+  ansible.builtin.package:
+    name: aide
+    state: present
