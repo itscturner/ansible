@@ -1,2 +1,82 @@
 ---
 # defaults file for auditd
+
+# Specifies whether or not to include local events. ('yes'/'no').
+auditd_local_events: 'yes'
+
+# The full path name to the log file where audit records will be stored.
+auditd_log_file: '/var/log/audit/audit.log'
+
+# Whether or not to write logs to the disk. ('yes'/'no').
+auditd_write_logs: 'yes'
+
+# The log format controls the contents of records stored on disk and delivered to audit event plugins. ('RAW', 'ENRICHED', or 'NOLOG').
+auditd_log_format: 'ENRICHED'
+
+# Specifies the group that is applied to the log file's permissions.
+auditd_log_group: root
+
+# A number that tells the audit daemon how much of a priority boost it should take.
+auditd_priority_boost: 4
+
+# 
+# ('none', 'incremental', 'incremental_async', 'data', and 'sync').
+auditd_flush: 'INCREMENTAL_ASYNC'
+
+# A number that tells the audit daemon how many records to write before issuing an explicit flush to disk command.
+auditd_freq: 100
+
+# Specifies the number of log files to keep if rotate is given as the 'max_log_file_action'.
+auditd_num_logs: 5
+
+# Controls how computer node names are inserted into the audit event stream.
+# ('none', 'hostname', 'fqd', 'numeric', and 'user').
+auditd_name_format: 'hostname'
+
+# the maximum file size in mebibytes (MiB). When this limit is reached, it will trigger a configurable action.
+auditd_max_log_file: 25
+
+# What action to take when the system has detected that the max file size limit has been reached.
+auditd_max_log_file_action: 'ROTATE'
+
+# Determines if the email address given in 'action_mail_acct' is checked to see if the domain name can be resolved.
+auditd_verify_email: 'yes'
+
+# 
+auditd_action_mail_acct: root
+
+# If the free space in the filesystem containing log_file drops below this value, the audit daemon takes the action specified by 'space_left_action'.
+auditd_space_left: '25%'
+
+# Tells the system what action to take when the system has detected that it is starting to get low on disk space.
+auditd_space_left_action: email
+
+# A numeric value in mebibytes (MiB) that tells the audit daemon when to perform a configurable action because the system is running low on disk space.
+# You may also append a percent sign (e.g. 1%) to the number to have the audit daemon calculate the number based on the disk partition size.
+auditd_admin_space_left: '5%'
+
+# What action to take when the system has detected that it is low on disk space.
+auditd_admin_space_left_action: 'single'
+
+# What action to take when the system has detected that the partition to which log files are written has become full.
+# ('ignore', 'syslog', 'rotate', 'exec', 'suspend', 'single', and 'halt').
+auditd_disk_full_action: 'HALT'
+
+# What action to take whenever there is an error detected when writing audit events to disk or rotating logs.
+# ('ignore', 'syslog', 'exec', 'suspend', 'single', and 'halt').
+auditd_disk_error_action: 'HALT'
+
+# Indicates how many pending (requested but unaccepted) connections are allowed.
+auditd_tcp_listen_queue: 5
+
+# This is a numeric value which indicates how many concurrent connections from one IP address is allowed.
+auditd_tcp_max_per_addr: 1
+
+# Determines whether or not to use tcp_wrappers to discern connection attempts that are from allowed machines. ('yes'/'no').
+auditd_use_libwrap: 'yes'
+
+# Indicates the number of seconds that a client may be idle (i.e. no data from them at all) before auditd complains.
+auditd_tcp_client_max_idle: 0
+
+# Whether network originating events will be distributed to the audit dispatcher for processing. ('yes'/'no').
+auditd_distribute_network: 'no'
