@@ -1,0 +1,7 @@
+---
+# tasks file for auditd - install
+
+- name: install | Ensure auditd is installed
+  ansible.builtin.package:
+    name: auditd
+    state: present
