@@ -3,5 +3,5 @@
 
 - name: install | Ensure auditd is installed
   ansible.builtin.package:
-    name: auditd
+    name: "{{ auditd_packages }}"
     state: present
