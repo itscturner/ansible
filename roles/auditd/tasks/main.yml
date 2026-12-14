@@ -1,5 +1,16 @@
 ---
 # tasks file for auditd
 
+- name: Import assert.yml
+  ansible.builtin.import_tasks:
+    file: assert.yml
+  run_once: true
+  delegate_to: localhost
 
+- name: Include install.yml
+  ansible.builtin.include_tasks:
+    file: install.yml
 
+- name: Include configure.yml
+  ansible.builtin.include_tasks:
+    file: configure.yml
