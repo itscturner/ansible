@@ -9,4 +9,8 @@ _auditd_package:
 
 auditd_package: "{{ _auditd_package[ansible_facts['os_family']] | default(_auditd_package['default']) }}"
 
+auditd_configuration_directory: /etc/audit
+
+auditd_configuration_file: auditd.conf
+
 auditd_service: auditd
