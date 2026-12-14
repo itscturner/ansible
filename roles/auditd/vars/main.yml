@@ -8,3 +8,5 @@ _auditd_package:
     - auditd
 
 auditd_package: "{{ _auditd_package[ansible_facts['os_family']] | default(_auditd_package['default']) }}"
+
+auditd_service: auditd
